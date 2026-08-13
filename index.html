@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinéMatch - Catalogue de films</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/fontawesome.min.css"
+    integrity="sha512-M5Kq4YVQrjg5c2wsZSn27Dkfm/2ALfxmun0vUE3mPiJyK53hQBHYCVAtvMYEC7ZXmYLg8DVG4tF8gD27WmDbsg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#" class="logo">
+        Ciné<span>Match</span>
+      </a>
+      <nav class="navigation">
+        <a href="#movies">
+          Films
+        </a>
+        <a href="#favorites">
+          Favoris
+        </a>
+      </nav>
+      <a href="#favorites" class="favorites-button" id="favoritesButton">
+        <i class="fa fa-heart"></i>
+        <span>
+          Favoris
+        </span>
+        <strong id="favoritesCount">
+          0
+        </strong>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1>
+          Trouvez votre
+          <span>prochain film.</span>
+        </h1>
+        <p>
+          Découvrez les films les plus populaires,
+          recherchez vos films préférés et créez
+          votre propre liste de favoris.
+        </p>
+        <div class="search-box">
+          <span class="search-icon">
+            <i class="fa fa-search"></i>
+          </span>
+          <input type="search" id="searchInput" placeholder="Rechercher un film..." autocomplete="off">
+          <button type="button" id="searchButton">
+            Rechercher
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+     MAIN -->
+
+  <main>
+    <section class="movies-section" id="movies">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-label">
+              CINÉMA
+            </span>
+            <h2 id="sectionTitle">
+              Films populaires
+            </h2>
+          </div>
+          <span id="moviesCount">
+            0 films
+          </span>
+        </div>
+
+        <!-- LOADER -->
+        <div class="loader-container" id="loader" hidden>
+
+          <div class="loader"></div>
+
+          <p>
+            Chargement des films...
+          </p>
+
+        </div>
+
+        <!-- ERROR -->
+        <div class="error-message" id="errorMessage" hidden>
+          <div class="error-icon">
+            <i class="fa fa-exclamation-triangle"></i>
+          </div>
+          <h3>
+            Impossible de charger les films
+          </h3>
+          <p>
+            Une erreur est survenue lors de la
+            communication avec TMDB.
+          </p>
+          <button type="button" id="retryButton">
+            Réessayer
+          </button>
+        </div>
+        <!-- MOVIES -->
+
+        <div class="movies-grid" id="moviesGrid"></div>
+        <!-- EMPTY -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">
+            <i class="fa fa-camera"></i>
+          </div>
+          <h3>
+            Aucun film trouvé
+          </h3>
+          <p>
+            Essayez une autre recherche.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!--
+     FAVORITES -->
+    <section class="favorites-section" id="favorites">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-label">
+              MA COLLECTION
+            </span>
+            <h2>
+              Mes favoris
+            </h2>
+          </div>
+        </div>
+        <div class="movies-grid" id="favoritesGrid"></div>
+        <div class="empty-favorites" id="emptyFavorites">
+          <div>
+            <i class="fa fa-heart"></i>
+          </div>
+          <h3>
+            Aucun favori
+          </h3>
+          <p>
+            Ajoutez des films à vos favoris
+            pour les retrouver ici.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!--
+     MODAL -->
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="movie-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Fermer">
+        <i class="fa fa-times"></i>
+      </button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
